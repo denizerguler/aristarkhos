@@ -113,7 +113,7 @@ whether the parser's claim holds. Verdicts are cached in
 ## Install
 
 ```sh
-git clone https://github.com/manifolux/aristarkhos
+git clone https://github.com/denizerguler/aristarkhos
 cd aristarkhos
 pip install .            # or: pipx install .
 ```

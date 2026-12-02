@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 
 from .analyze import Analysis
@@ -117,3 +118,109 @@ def glossary(a: Analysis, fmt: str, min_uses: int, ignore: set[str] = frozenset(
 
 def isatty() -> bool:
     return sys.stdout.isatty()
+
+
+# ---------------------------------------------------------------- HTML
+
+_CSS = """
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--mute:#6b675f;--line:#e4e0d6;--warn:#b4441c;--info:#3d6a8a;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#161513;--fg:#ece8df;--mute:#9b968b;--line:#2f2c27;--warn:#f08a5d;--info:#8cb8d8;--card:#1e1d1a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}h1{font-size:28px;margin:0 0 4px}
+h2{font-size:19px;margin:36px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sub{color:var(--mute);font-size:14px}.ob{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--info);
+border-radius:6px;padding:10px 14px;margin:10px 0}.ob.warn{border-left-color:var(--warn)}
+.ob .h{font-size:13px;color:var(--mute)}.ob .h b{color:var(--fg)}.ob .why{margin-top:4px;color:var(--mute)}
+code,.src{font:12.5px/1.45 ui-monospace,Menlo,monospace}.src{white-space:pre-wrap;word-break:break-word;color:var(--mute);margin:4px 0 0}
+.src i{font-style:normal;color:var(--fg);background:rgba(180,68,28,.14);border-radius:3px}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer}summary code{font-size:14px;color:var(--fg)}
+.n{color:var(--mute);font-size:13px;margin-left:8px}input{font:inherit;padding:6px 10px;width:100%;max-width:360px;
+border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}.tag{font-size:12px;color:var(--mute)}
+"""
+
+
+def _esc(s: str) -> str:
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def _src_line(a: Analysis, pos: int, width: int = 220) -> str:
+    src = a.src
+    i = src.line_no(pos)
+    start = src.starts[i]
+    end = src.starts[i + 1] - 1 if i + 1 < len(src.starts) else len(src.text)
+    text = src.text[start:end]
+    c = pos - start
+    lo = max(0, c - width // 2)
+    hi = min(len(text), lo + width)
+    seg = text[lo:hi]
+    k = c - lo
+    m = re.match(r"\\?[A-Za-z]+|.", seg[k:]) if 0 <= k < len(seg) else None
+    if m:
+        body = _esc(seg[:k]) + "<i>" + _esc(m.group(0)) + "</i>" + _esc(seg[k + len(m.group(0)):])
+    else:
+        body = _esc(seg)
+    return ("…" if lo else "") + body.strip() + ("…" if hi < len(text) else "")
+
+
+def as_html(a: Analysis, obeloi: list[Obelos], footer: list[str] | None = None, max_uses: int = 40) -> str:
+    src = a.src
+    out = [f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+           f"<title>Aristarkhos · {_esc(src.main)}</title><style>{_CSS}</style></head><body><main>",
+           f"<h1>{OBELUS} Aristarkhos</h1>",
+           f"<div class='sub'>{_esc(src.main)} · {len(src.starts)} lines · {len(a.regions)} math regions · "
+           f"{sum(1 for s in a.symbols.values() if s.uses)} symbols · {len(obeloi)} obeloi</div>"]
+    for f in footer or []:
+        if f.strip():
+            out.append(f"<div class='sub'>{_esc(f.strip())}</div>")
+    out.append("<h2>Obeloi</h2>")
+    if not obeloi:
+        out.append("<p>No obeloi. Aristarkhos is satisfied.</p>")
+    for n, o in enumerate(obeloi, 1):
+        out.append(f"<div class='ob {o.severity}' id='o{n}'><div class='h'>{OBELUS} <b>{n}</b> · "
+                   f"<code>{_esc(src.where(o.pos))}</code> · {_esc(o.code)}"
+                   + (f" · judge: {o.verdict}" if o.verdict and o.code != "overload" else "") + "</div>"
+                   f"<div>{_esc(o.message)}</div>")
+        if o.judge_reason:
+            out.append(f"<div class='why'>✎ {_esc(o.judge_reason)}</div>")
+        out.append(f"<div class='src'>{_src_line(a, o.pos)}</div>")
+        for p, note in o.related[:8]:
+            out.append(f"<div class='src'>↳ <code>{_esc(src.where(p))}</code> {_esc(note[:300])}</div>")
+        out.append("</div>")
+    syms = sorted((s for s in a.symbols.values() if s.uses), key=lambda s: -len(s.uses))
+    out.append("<h2>Symbols</h2><p class='sub'>Every symbol with the places it is introduced and its uses. "
+               "Click a symbol to open it.</p><input id='q' placeholder='filter, e.g. \\omega' oninput='f()'>")
+    for s in syms:
+        tags = []
+        if s.glossary:
+            tags.append("in glossary")
+        if s.defs:
+            tags.append(f"introduced {len(s.defs)}×")
+        out.append(f"<details data-k='{_esc(s.key.lower())}'><summary><code>{_esc(s.key)}</code>"
+                   f"<span class='n'>{len(s.uses)} uses</span> <span class='tag'>{' · '.join(tags)}</span></summary>")
+        for d in s.defs[:8]:
+            out.append(f"<div class='src'>✦ <code>{_esc(src.where(d.pos))}</code> ({_esc(d.how)}) {_src_line(a, d.pos)}</div>")
+        for u in s.uses[:max_uses]:
+            out.append(f"<div class='src'><code>{_esc(src.where(u.pos))}</code> {_src_line(a, u.pos, 160)}</div>")
+        if len(s.uses) > max_uses:
+            out.append(f"<div class='src'>… {len(s.uses) - max_uses} more</div>")
+        out.append("</details>")
+    out.append("<script>function f(){var q=document.getElementById('q').value.toLowerCase();"
+               "document.querySelectorAll('details').forEach(function(d){d.style.display="
+               "d.dataset.k.indexOf(q)>=0?'':'none'})}</script></main></body></html>")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- editors
+
+def as_gcc(a: Analysis, obeloi: list[Obelos]) -> str:
+    """file:line:col: warning: message, the format editors and CI annotate from."""
+    src = a.src
+    rows = []
+    for o in obeloi:
+        f, line = src.loc(o.pos)
+        i = src.line_no(o.pos)
+        col = o.pos - src.starts[i] + 1
+        msg = o.message + (f" — {o.judge_reason}" if o.judge_reason else "")
+        rows.append(f"{src.root / f}:{line}:{col}: {'warning' if o.severity == 'warn' else 'info'}: "
+                    f"[{o.code}] {msg}")
+    return "\n".join(rows)

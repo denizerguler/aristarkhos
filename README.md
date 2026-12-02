@@ -37,6 +37,12 @@ Two kinds of obeloi, with different levels of trust.
 | `glossary-unused` | a symbol in your glossary/notation table never appears in the text |
 | `glossary-missing` | symbols you introduce and use often are missing from the glossary |
 
+**Checked against the cited paper** (`--pinpoints`, uses the network, no AI model):
+
+| obelos | meaning |
+|---|---|
+| `pinpoint` | a citation such as `\cite[Thm~4.1]{key}` or `\cite[eq.~(8.15)]{key}` points at a theorem, equation, section or appendix that does not exist in the cited paper's arXiv version, or at a proposition you called a theorem |
+
 **Found by the parser, confirmed by a judge** (`--judge`, uses a language model):
 
 | obelos | meaning |
@@ -78,6 +84,34 @@ Read the numbers with care:
   reader would want the author to look at this", not "an error";
 - earlier versions did worse: the parser alone was right 17% of the time on its
   candidates (v0.1), the first judge 79% overall (v0.2).
+
+## Pinpoint citations
+
+With `--pinpoints`, every citation that names a place in the cited work
+(`Thm`, `Lemma`, `Prop.`, `Def.`, `eq.`, `Sec.`, `App.`, `Table`, …) is followed
+to arXiv:
+
+1. the bibliography entry (`thebibliography` or `.bib`) gives an arXiv id, or
+   its title is searched on arXiv and accepted only if it matches closely;
+2. the arXiv HTML rendering of the paper (arxiv.org/html, or ar5iv for older
+   papers) is read, and every numbered theorem, equation, section and appendix
+   in it is collected;
+3. each pinpoint is looked up.
+
+```
+÷ obelos 1  main.tex:1483  [pinpoint]  [CoimbraWaldram2014, App. D]: arXiv:1112.3989 has no appendix D
+pinpoints: 177 checked, 5 not found; 2 cited works could not be read: …
+```
+
+It reads the latest arXiv version unless the entry names one (`arXiv:1112.3989v1`).
+A journal version can be numbered differently from the arXiv one, so a missing
+number means "check this", not "this is wrong". Works that are not on arXiv,
+or have no HTML version, are listed as unchecked. Pages are cached in
+`~/.cache/aristarkhos` and arXiv is asked at most once every three seconds.
+
+Checking whether the cited result *says* what you claim is a different
+problem; tools such as [bibsleuth](https://github.com/yy/bibsleuth) try that
+with a language model. Aristarkhos only checks that the place exists.
 
 ## How it works
 
@@ -131,6 +165,9 @@ aristarkhos main.tex --judge anthropic # the same through the Anthropic API (pip
 aristarkhos main.tex --judge claude --candidates    # also the judge's less reliable keeps
 aristarkhos main.tex --judge claude --show-dropped  # also everything the judge dropped, with its reason
 aristarkhos main.tex --candidates      # all parser candidates, unreviewed
+aristarkhos main.tex --pinpoints       # + check cited theorem/equation numbers on arXiv
+aristarkhos main.tex --html report.html  # + a report page with every symbol and its uses
+aristarkhos main.tex --gcc             # file:line:col: warning: … lines for editors and CI
 aristarkhos main.tex -v                # show the related places for every obelos
 aristarkhos main.tex --only spelling-drift
 aristarkhos main.tex --json            # for editors, scripts and CI
@@ -144,6 +181,34 @@ about 2000 lines takes a few minutes and a few dozen candidate reviews, sent in
 batches of 8.
 
 The exit code is 1 when there is at least one warning, so it can run in CI.
+
+### In your editor
+
+`--gcc` prints `file:line:col: warning: …`, the format editors already understand. In VS Code, put this in
+`.vscode/tasks.json` and run the task: every obelos appears in the Problems
+panel and as a squiggle at its line.
+
+```json
+{
+  "version": "2.0.0",
+  "tasks": [{
+    "label": "aristarkhos",
+    "type": "shell",
+    "command": "aristarkhos main.tex --gcc",
+    "problemMatcher": {
+      "owner": "aristarkhos",
+      "fileLocation": "absolute",
+      "pattern": {
+        "regexp": "^(.*):(\\d+):(\\d+): (warning|info): (.*)$",
+        "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+      }
+    }
+  }]
+}
+```
+
+In Vim, `:set makeprg=aristarkhos\ %\ --gcc` and `:make` fill the quickfix
+list; in Emacs, `M-x compile` with the same command.
 
 ### Settings
 
@@ -175,7 +240,6 @@ Standard notation (`T`, `\Lambda`, `\Gamma`, `\Omega`, `\partial`,
 
 ## Roadmap
 
-- An HTML report with the symbol table and every use of each symbol.
 - `% aristarkhos: ignore` comments in the source.
 - A pre-commit hook.
 - More held-out papers, and labels from authors instead of a model.

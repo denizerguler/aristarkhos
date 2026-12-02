@@ -86,3 +86,35 @@ class Checks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PinpointTests(unittest.TestCase):
+    def test_postnote(self):
+        from aristarkhos.pinpoint import parse_postnote
+        got = [(t.kind, t.label) for t in parse_postnote("Sec.~3.4, Thm~4.1")]
+        self.assertEqual(got, [("section", "3.4"), ("theorem", "4.1")])
+        got = [(t.kind, t.label) for t in parse_postnote("eqs.~(6.40)--(6.50)")]
+        self.assertEqual(got, [("equation", "6.40"), ("equation", "6.50")])
+        self.assertEqual([t.label for t in parse_postnote("App.~B")], ["B"])
+
+    def test_index_and_check(self):
+        from aristarkhos.pinpoint import Target, _check, index
+        page = ('<span class="ltx_tag ltx_tag_section">3 </span>'
+                '<span class="ltx_tag ltx_tag_equation ltx_align_right">(3.2)</span>'
+                '<span class="ltx_tag ltx_tag_theorem"><span class="ltx_text ltx_font_bold">Proposition 3.1.</span></span>'
+                '<span class="ltx_tag ltx_tag_appendix">Appendix A </span>')
+        ix = index(page)
+        ok = lambda kind, lab: _check(Target(kind, lab, lab), ix, "K", "arXiv:x", 0)
+        self.assertIsNone(ok("equation", "3.2"))
+        self.assertIsNone(ok("section", "3"))
+        self.assertIsNone(ok("appendix", "A"))
+        self.assertIsNone(ok("proposition", "3.1"))
+        self.assertEqual(ok("equation", "3.3").code, "pinpoint")
+        self.assertEqual(ok("appendix", "D").severity, "warn")
+        self.assertEqual(ok("theorem", "3.1").severity, "info")  # it is a proposition
+        self.assertEqual(ok("lemma", "9.9").severity, "warn")
+
+    def test_bibliography(self):
+        from aristarkhos.pinpoint import parse_bib
+        r = parse_bib('@article{K1, title={A {Title} here}, author={Doe, J.}, eprint={2101.00001}}')[0]
+        self.assertEqual((r.key, r.arxiv, r.title), ("K1", "2101.00001", "A Title here"))

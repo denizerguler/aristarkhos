@@ -11,7 +11,7 @@ from . import __version__
 from .analyze import analyze
 from .checks import CODES, Config, run_checks
 from .judge import JUDGED, Judge, JudgeError
-from .report import as_json, glossary, isatty, terminal
+from .report import as_gcc, as_html, as_json, glossary, isatty, terminal
 from .source import load
 
 try:
@@ -58,6 +58,12 @@ def main(argv: list[str] | None = None) -> int:
                         "what the judge kept that is not an overload (less reliable)")
     p.add_argument("--show-dropped", action="store_true",
                    help="with --judge: also show the candidates the judge dropped")
+    p.add_argument("--html", metavar="FILE", help="also write a report page with the symbol table to FILE")
+    p.add_argument("--gcc", action="store_true",
+                   help="print file:line:col: warning: … lines, for editors (VS Code, Vim, Emacs) and CI")
+    p.add_argument("--pinpoints", action="store_true",
+                   help="check that cited theorem/equation/section numbers exist in the cited "
+                        "paper on arXiv (needs the network; cached in ~/.cache/aristarkhos)")
     p.add_argument("-v", "--verbose", action="store_true", help="show related places for every obelos")
     p.add_argument("--color", choices=["auto", "always", "never"], default="auto")
     p.add_argument("--version", action="version", version=f"aristarkhos {__version__}")
@@ -138,7 +144,22 @@ def main(argv: list[str] | None = None) -> int:
         if candidates:
             footer.append(f"\n+ {len(candidates)} candidates (undefined, used-before-defined, "
                           "multiply-defined) need review: run with --judge, or --candidates to see them")
-    if args.json:
+    if args.pinpoints:
+        from .pinpoint import run as run_pinpoints
+        print("aristarkhos: checking pinpoint citations on arXiv (cached after the first run)…", file=sys.stderr)
+        rep = run_pinpoints(src)
+        obeloi += rep.obeloi
+        footer.append(f"\npinpoints: {rep.checked} checked, {len(rep.obeloi)} not found; "
+                      f"{len(rep.unchecked)} cited works could not be read"
+                      + (": " + ", ".join(f"{k} ({w})" for k, w in list(rep.unchecked.items())[:6])
+                         + (" …" if len(rep.unchecked) > 6 else "") if rep.unchecked else "")
+                      + f"; {rep.requests} requests to arXiv")
+    if args.html:
+        Path(args.html).write_text(as_html(a, obeloi, footer), encoding="utf-8")
+        print(f"aristarkhos: report written to {args.html}", file=sys.stderr)
+    if args.gcc:
+        print(as_gcc(a, obeloi))
+    elif args.json:
         print(as_json(a, obeloi))
     else:
         color = args.color == "always" or (args.color == "auto" and isatty() and not os.environ.get("NO_COLOR"))

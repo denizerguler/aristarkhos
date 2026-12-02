@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aristarkhos"
+version = "0.3.0"
+description = "A notation linter for mathematical LaTeX: marks undefined, early, overloaded and inconsistently written symbols with an obelus (÷)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["latex", "linter", "mathematics", "notation", "academic-writing"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Text Processing :: Markup :: LaTeX",
+]
+
+[project.scripts]
+aristarkhos = "aristarkhos.cli:main"
+
+[tool.setuptools]
+packages = ["aristarkhos"]

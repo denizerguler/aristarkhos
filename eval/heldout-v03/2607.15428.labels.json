@@ -1,0 +1,104 @@
+[
+ {
+  "item": 1,
+  "code": "overload",
+  "label": "real",
+  "reason": "phi is a bundle isometry (552,1298) but a degree-1 element of the L-infinity algebra a (1395,1449)."
+ },
+ {
+  "item": 2,
+  "code": "overload",
+  "label": "real",
+  "reason": "alpha is a dual-basis 1-form (1027), a component of omega (1198), and a section of L (863)."
+ },
+ {
+  "item": 3,
+  "code": "overload",
+  "label": "real",
+  "reason": "sigma is a leaf (1186) and a permutation/shuffle (1361-1362)."
+ },
+ {
+  "item": 4,
+  "code": "multiply-defined",
+  "label": "false",
+  "reason": "L_n algebra is the same notion in 1348 and 1389."
+ },
+ {
+  "item": 5,
+  "code": "overload",
+  "label": "real",
+  "reason": "a is the graded algebra (634,1354) but the Iwasawa factor a in g=k+a+n at 1238."
+ },
+ {
+  "item": 6,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro \\lieg exists (105) yet \\mathfrak{g} is typed by hand for the same Lie algebra (e.g. 201 vs 1298)."
+ },
+ {
+  "item": 7,
+  "code": "undefined",
+  "label": "false",
+  "reason": "iota is standard interior product."
+ },
+ {
+  "item": 8,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "R is introduced at 640 as the curvature right after the tuple at 634."
+ },
+ {
+  "item": 9,
+  "code": "overload",
+  "label": "false",
+  "reason": "X is always a manifold."
+ },
+ {
+  "item": 10,
+  "code": "undefined",
+  "label": "false",
+  "reason": "underline denotes projection to quotient, introduced at 863 for alpha."
+ },
+ {
+  "item": 11,
+  "code": "overload",
+  "label": "real",
+  "reason": "B is a primitive 2-form (616) and a quadratic pairing/Killing form (1226,1313)."
+ },
+ {
+  "item": 12,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "A_1, A_2 are introduced in place in that very line 364."
+ },
+ {
+  "item": 13,
+  "code": "undefined",
+  "label": "false",
+  "reason": "T^3 is described as the three-torus at 446."
+ },
+ {
+  "item": 14,
+  "code": "multiply-defined",
+  "label": "false",
+  "reason": "l_1 is the same differential/bracket, specialised in the appendix 1355."
+ },
+ {
+  "item": 15,
+  "code": "overload",
+  "label": "real",
+  "reason": "N is a subbundle in the generalized metric (535) and a cohomology class (1411,1471)."
+ },
+ {
+  "item": 16,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "H is defined in place at 341 as a closed 3-form."
+ },
+ {
+  "item": 17,
+  "code": "overload",
+  "label": "false",
+  "reason": "at 634 and 855 a is the same graded algebra (a(L) is an instance)."
+ }
+]

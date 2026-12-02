@@ -1,0 +1,74 @@
+[
+ {
+  "item": 1,
+  "code": "undefined",
+  "label": "real",
+  "reason": "Y_{kn} (L1255-1256) is a bare placeholder never defined."
+ },
+ {
+  "item": 2,
+  "code": "overload",
+  "label": "real",
+  "reason": "A is the Beltrami differential (L937) but also the L-infinity algebra A=K\u2297L_RW (L1432-1504)."
+ },
+ {
+  "item": 3,
+  "code": "multiply-defined",
+  "label": "false",
+  "reason": "beta is a generic form/polyvector placeholder in both places (L425, L509)."
+ },
+ {
+  "item": 4,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "\\dbar macro defined at L49 yet \\bar{\\partial} typed by hand (L254)."
+ },
+ {
+  "item": 5,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "beta and gamma are introduced in the same sentence at L485 as elements of PV."
+ },
+ {
+  "item": 6,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "chi appears in a diagram and is explained right after at L857, same spot."
+ },
+ {
+  "item": 7,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "A_{[1}B_{2]} is the antisymmetrization notation itself, unrelated to algebra B at L1434."
+ },
+ {
+  "item": 8,
+  "code": "undefined",
+  "label": "false",
+  "reason": "V is a generic vector field in a div formula (L491), standard."
+ },
+ {
+  "item": 9,
+  "code": "multiply-defined",
+  "label": "false",
+  "reason": "Pi is the same map L_RW to H at L1369, L1373, L1531."
+ },
+ {
+  "item": 10,
+  "code": "undefined",
+  "label": "false",
+  "reason": "M is defined at L1213 as M^i_j=eps^{ikl}d_k h_{lj}, before L1220."
+ },
+ {
+  "item": 11,
+  "code": "overload",
+  "label": "real",
+  "reason": "J is the current J_i (L1223) and a differential ideal J of A (L1401)."
+ },
+ {
+  "item": 12,
+  "code": "undefined",
+  "label": "real",
+  "reason": "hat t is never explicitly defined, only implied as the polyvector of t (L1594-1596)."
+ }
+]

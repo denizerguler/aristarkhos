@@ -1,0 +1,122 @@
+[
+ {
+  "item": 1,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "\\Wbar macro (254) exists but \\overline{W} is typed by hand for the same functor (1861, 2812-2814); the flagged line 846 itself is a diagram node, but the claim holds."
+ },
+ {
+  "item": 2,
+  "code": "overload",
+  "label": "real",
+  "reason": "K is a simplicial set (428,554), a Lie groupoid (1216,1381) and a Lie group in a crossed module (2253)."
+ },
+ {
+  "item": 3,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "Y at 423 is introduced locally as a generic target in Hom(X,Y); 535 is only a later reuse."
+ },
+ {
+  "item": 4,
+  "code": "overload",
+  "label": "real",
+  "reason": "alpha is a biequivariant map (793), a natural transformation (1793), a square (2005) and a groupoid element (1455)."
+ },
+ {
+  "item": 5,
+  "code": "overload",
+  "label": "real",
+  "reason": "B is a Lie groupoid (772,1219) but a bibundle in 686 and a diagram node in 843."
+ },
+ {
+  "item": 6,
+  "code": "multiply-defined",
+  "label": "false",
+  "reason": "G_0 is the object level of G/the 2-group in all places (671, 2253, 2418)."
+ },
+ {
+  "item": 7,
+  "code": "overload",
+  "label": "real",
+  "reason": "B is a bibundle label at 686 and a Lie groupoid at 772."
+ },
+ {
+  "item": 8,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "Line 972 is an informal section overview; formal definition at 1314 and meaning is stated in the same sentence."
+ },
+ {
+  "item": 9,
+  "code": "undefined",
+  "label": "false",
+  "reason": "Pi_1 is explained as the fundamental groupoid at 366 itself and 571; standard notation."
+ },
+ {
+  "item": 10,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "Q is introduced locally in the same sentence at 697 as the middle object of an anafunctor."
+ },
+ {
+  "item": 11,
+  "code": "undefined",
+  "label": "false",
+  "reason": "pi is introduced as a bivector pi in Gamma(wedge^2 D*) at 2560 right next to the flagged use."
+ },
+ {
+  "item": 12,
+  "code": "overload",
+  "label": "real",
+  "reason": "A is a Lie groupoid (772,1019) but a bibundle in 686/671 and a diagram node in 843."
+ },
+ {
+  "item": 13,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "\\X macro (255) exists but \\mathcal{X} is typed by hand at 2682 for the same object."
+ },
+ {
+  "item": 14,
+  "code": "undefined",
+  "label": "false",
+  "reason": "Tilde is the biaction-groupoid construction introduced at 770-772, applied to X; diagram at 2812 follows."
+ },
+ {
+  "item": 15,
+  "code": "overload",
+  "label": "real",
+  "reason": "Q is an anafunctor middle object (735), a bibundle (793) and a quotient groupoid (1053)."
+ },
+ {
+  "item": 16,
+  "code": "overload",
+  "label": "real",
+  "reason": "omega is an element of Omega (1224) and a symplectic/2-form (2729)."
+ },
+ {
+  "item": 17,
+  "code": "multiply-defined",
+  "label": "false",
+  "reason": "G_{1 bullet} is the same side groupoid at 999 and 1193 (generic H_{1 bullet} use)."
+ },
+ {
+  "item": 18,
+  "code": "undefined",
+  "label": "false",
+  "reason": "Line 2823 says the 2-forms are obtained by pulling back forms from eq:2form; tilde is the biaction decoration."
+ },
+ {
+  "item": 19,
+  "code": "undefined",
+  "label": "false",
+  "reason": "Ana(Lie_n Gpd) is introduced at 690 before 764."
+ },
+ {
+  "item": 20,
+  "code": "undefined",
+  "label": "false",
+  "reason": "Bun(LieGpd) is introduced at 686 itself with 'denoted'."
+ }
+]

@@ -1,0 +1,188 @@
+[
+ {
+  "item": 1,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro bT defined L117 but T typed by hand"
+ },
+ {
+  "item": 2,
+  "code": "undefined",
+  "label": "false",
+  "reason": "standard Borel subalgebra notation, L1831 says \"opposite Borel subalgebras\""
+ },
+ {
+  "item": 3,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro bc L141 yet mathbf{C} typed by hand for same object (L1931 vs L2100)"
+ },
+ {
+  "item": 4,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro bl L140 vs hand-typed mathbf{L}"
+ },
+ {
+  "item": 5,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "bar vs overline for same object k (L3333 vs L1528)"
+ },
+ {
+  "item": 6,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro cV L110 but mathcal{V} typed at L614"
+ },
+ {
+  "item": 7,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro pr exists but mathrm{pr} at L3423"
+ },
+ {
+  "item": 8,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "bar{g} L1801 vs overline{g} L1617"
+ },
+ {
+  "item": 9,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "Lie macro vs mathrm{Lie} at L366"
+ },
+ {
+  "item": 10,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro gm exists, mathtt{m} typed by hand L3377-3383"
+ },
+ {
+  "item": 11,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro cT vs hand-typed mathcal{T} L504"
+ },
+ {
+  "item": 12,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "overline{G} at L1609 is self-evident opposite group in D=G^2, same notation as overline{cG} used before"
+ },
+ {
+  "item": 13,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "bar{g} vs overline{g} for same element at L2340/L2610"
+ },
+ {
+  "item": 14,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "inversion map gi introduced at L361 before use"
+ },
+ {
+  "item": 15,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "Lie operator: macro vs mathrm at L366"
+ },
+ {
+  "item": 16,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "mathrm{Ad} L2342 vs macro Ad L2582"
+ },
+ {
+  "item": 17,
+  "code": "multiply-defined",
+  "label": "false",
+  "reason": "same VB map, L1992 is a back-reference"
+ },
+ {
+  "item": 18,
+  "code": "overload",
+  "label": "real",
+  "reason": "B is Lie algebroid at L990 but Borel subgroup at L2928"
+ },
+ {
+  "item": 19,
+  "code": "overload",
+  "label": "false",
+  "reason": "varphi always a Lie algebroid morphism"
+ },
+ {
+  "item": 20,
+  "code": "undefined",
+  "label": "false",
+  "reason": "W(A) Weil algebra defined at L2968"
+ },
+ {
+  "item": 21,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro gra vs mathrm{Graph} L942"
+ },
+ {
+  "item": 22,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "mathrm{Graph} L942 vs operatorname via macro"
+ },
+ {
+  "item": 23,
+  "code": "multiply-defined",
+  "label": "false",
+  "reason": "tau_B gauge transformation, L3389 says it generalizes L3150"
+ },
+ {
+  "item": 24,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "Ad macro vs mathrm{Ad} L2342"
+ },
+ {
+  "item": 25,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro fX vs mathfrak{X} typed 7 times"
+ },
+ {
+  "item": 26,
+  "code": "used-before-defined",
+  "label": "false",
+  "reason": "psi introduced locally at L1729 before L1731"
+ },
+ {
+  "item": 27,
+  "code": "overload",
+  "label": "real",
+  "reason": "zeta is a covector at L1476 but a map g x g to 1-forms at L2220"
+ },
+ {
+  "item": 28,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "pr macro vs mathrm{pr} L3423"
+ },
+ {
+  "item": 29,
+  "code": "undefined",
+  "label": "false",
+  "reason": "cE introduced as the CA-groupoid at L3359"
+ },
+ {
+  "item": 30,
+  "code": "used-before-defined",
+  "label": "real",
+  "reason": "Psi is a lagrangian morphism at L698 but a groupoid morphism G\u22c9N->H at L2392"
+ },
+ {
+  "item": 31,
+  "code": "spelling-drift",
+  "label": "real",
+  "reason": "macro fc vs mathfrak{c} L2850"
+ }
+]

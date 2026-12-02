@@ -5,6 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aristarkhos"
 version = "0.3.0"
+authors = [{ name = "Deniz Ergül" }]
 description = "A notation linter for mathematical LaTeX: marks undefined, early, overloaded and inconsistently written symbols with an obelus (÷)."
 readme = "README.md"
 license = "MIT"

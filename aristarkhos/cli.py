@@ -105,7 +105,20 @@ def main(argv: list[str] | None = None) -> int:
                 o.message = f"${o.key}$ stands for different objects in this paper"
                 o.severity = "warn"
                 o.judge_reason = v.reason.split(":", 1)[1].strip()
-        dropped = [o for o in candidates if o.verdict != "keep"]
+        # one overload per symbol: the parser may flag the same symbol at several
+        # places, and the judge then finds the same clash each time
+        first: dict[str, object] = {}
+        for o in obeloi:
+            if o.code != "overload":
+                continue
+            if o.key not in first:
+                first[o.key] = o
+            else:
+                f = first[o.key]
+                f.related.append((o.pos, "also flagged here: " + o.judge_reason))
+                o.verdict = "merged"
+        obeloi = [o for o in obeloi if o.verdict != "merged"]
+        dropped = [o for o in candidates if o.verdict not in ("keep", "merged")]
         n_over = sum(o.code == "overload" for o in candidates)
         # in the held-out test only overloads were reliable among the judged codes
         # (17/20 vs 1/5): the judge's other keeps are shown only on request
@@ -115,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         if not (args.candidates or args.show_dropped or args.json):
             obeloi = [o for o in obeloi if o not in weak]
         footer.append(f"\njudge ({judge.model}, {args.judge}): kept {len(candidates) - len(dropped)} "
-                      f"of {len(candidates)} candidates ({n_over} as overloads)"
+                      f"of {len(candidates)} candidates ({n_over} overloads, {len(first)} symbols)"
                       + ("" if args.show_dropped else " (--show-dropped to see the rest)")
                       + f"; {judge.calls} new calls"
                       + (f"\n+ {len(weak)} other kept candidates (less reliable): --candidates to see them"
